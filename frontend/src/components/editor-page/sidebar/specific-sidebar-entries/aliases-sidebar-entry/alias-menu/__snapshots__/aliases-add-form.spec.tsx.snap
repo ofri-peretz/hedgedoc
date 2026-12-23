@@ -1,0 +1,30 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`AliasesAddForm renders the input form 1`] = `
+<div>
+  <div
+    class="mb-1 my-1 input-group has-validation"
+  >
+    <input
+      class="form-control"
+      data-testid="addAliasInput"
+      placeholder="editor.aliases.addAlias"
+      required=""
+      value=""
+    />
+    <button
+      class="btn-icon d-inline-flex align-items-stretch p-1 btn btn-primary"
+      data-testid="icon-button"
+      disabled=""
+      title="editor.aliases.addAlias"
+      type="submit"
+    >
+      <span
+        class="icon-part"
+      >
+        BootstrapIconMock_PlusLg
+      </span>
+    </button>
+  </div>
+</div>
+`;

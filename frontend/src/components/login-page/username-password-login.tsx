@@ -3,17 +3,19 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
 import equal from 'fast-deep-equal'
 import { useRouter } from 'next/navigation'
-import React, { type FormEvent, useCallback, useMemo, useRef, useState } from 'react'
+import React, { type FormEvent, useCallback, useMemo, useState } from 'react'
+import { Alert, Card, Form } from 'react-bootstrap'
 import { Trans, useTranslation } from 'react-i18next'
-import { fetchAndSetUser } from './utils/fetch-and-set-user'
+
+import { RateLimitError } from '../../api/common/api-error'
 import { useOnInputChange } from '../../hooks/common/use-on-input-change'
+import { ActionButton } from '../common/action-button'
 import { UsernameField } from '../common/fields/username-field'
 import { PasswordField } from './password-field'
-import { Alert, Card, Form } from 'react-bootstrap'
-import { ActionButton } from '../common/action-button'
-import { RateLimitError } from '../../api/common/api-error'
+import { fetchAndSetUser } from './utils/fetch-and-set-user'
 
 export interface UsernamePasswordLoginProps {
   authProviderIdentifier?: string
@@ -34,14 +36,14 @@ export const UsernamePasswordLogin: React.FC<UsernamePasswordLoginProps> = ({
   authProviderIdentifier,
   providerName,
   doLogin,
-  errorMapping
+  errorMapping,
 }) => {
   const { t } = useTranslation()
 
   const router = useRouter()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
-  const lastUsernamePassword = useRef<[string, string]>(['', ''])
+  const [lastUsernamePassword, setLastUsernamePassword] = useState<[string, string]>(['', ''])
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
@@ -56,14 +58,14 @@ export const UsernamePasswordLogin: React.FC<UsernamePasswordLoginProps> = ({
     if (error === null) {
       return false
     }
-    return equal(lastUsernamePassword.current, [username, password])
-  }, [error, username, password])
+    return equal(lastUsernamePassword, [username, password])
+  }, [error, username, password, lastUsernamePassword])
 
   const onLoginSubmit = useCallback(
     (event: FormEvent) => {
       setError(null)
       setLoading(true)
-      lastUsernamePassword.current = [username, password]
+      setLastUsernamePassword([username, password])
       doLogin(username, password, authProviderIdentifier)
         .then((response) => {
           if (response.newUser) {
@@ -76,8 +78,8 @@ export const UsernamePasswordLogin: React.FC<UsernamePasswordLoginProps> = ({
           if (error instanceof RateLimitError) {
             setError(
               t('errors.rateLimitExceeded.description', {
-                resetIn: error.getResetIn()
-              })
+                resetIn: error.getResetIn(),
+              }),
             )
           } else {
             setError(errorMapping(error))
@@ -86,7 +88,7 @@ export const UsernamePasswordLogin: React.FC<UsernamePasswordLoginProps> = ({
         .finally(() => setLoading(false))
       event.preventDefault()
     },
-    [username, password, authProviderIdentifier, router, doLogin, errorMapping, t]
+    [username, password, authProviderIdentifier, router, doLogin, errorMapping, t],
   )
 
   const onUsernameChange = useOnInputChange(setUsername)

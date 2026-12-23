@@ -3,24 +3,26 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import { ORIGIN, useBaseUrl } from '../../../../hooks/common/use-base-url'
-import { Logger } from '../../../../utils/logger'
-import { useEditorToRendererCommunicator } from '../../../editor-page/render-context/editor-to-renderer-communicator-context-provider'
+
 import type { RefObject } from 'react'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
+
+import { ORIGIN, useBaseUrl } from '../../../../hooks/common/use-base-url'
 import { useTimeoutFn } from '../../../../hooks/common/use-timeout-fn'
+import { Logger } from '../../../../utils/logger'
+import { useEditorToRendererCommunicator } from '../../../editor-page/render-context/editor-to-renderer-communicator-context-provider'
 
 const log = new Logger('IframeLoader')
 
 /**
  * Generates a callback for an iframe load handler, that enforces a given URL if frame navigates away.
  *
- * @param iFrameReference A reference to the iframe react dom element.
+ * @param iframeRef A reference to the iframe react dom element.
  * @param onNavigateAway An optional callback that is executed when the iframe leaves the enforced URL.
  */
 export const useForceRenderPageUrlOnIframeLoadCallback = (
-  iFrameReference: RefObject<HTMLIFrameElement>,
-  onNavigateAway: () => void
+  iframeRef: RefObject<HTMLIFrameElement>,
+  onNavigateAway: () => void,
 ): (() => void) => {
   const iframeCommunicator = useEditorToRendererCommunicator()
   const rendererBaseUrl = useBaseUrl(ORIGIN.RENDERER)
@@ -35,7 +37,7 @@ export const useForceRenderPageUrlOnIframeLoadCallback = (
   const loadedAtLeastOnce = useRef(false)
 
   const onIframeLoad = useCallback(() => {
-    const frame = iFrameReference.current
+    const frame = iframeRef.current
 
     if (!frame) {
       log.debug('No frame in reference')
@@ -53,7 +55,7 @@ export const useForceRenderPageUrlOnIframeLoadCallback = (
       redirectionInProgress.current = true
       frame.src = forcedUrl
     }
-  }, [iFrameReference, onNavigateAway, forcedUrl])
+  }, [iframeRef, onNavigateAway, forcedUrl])
 
   const [startForceTimer, stopForceTimer] = useTimeoutFn(
     500,
@@ -63,7 +65,7 @@ export const useForceRenderPageUrlOnIframeLoadCallback = (
       }
       log.debug('Forced load of iframe')
       onIframeLoad()
-    }, [onIframeLoad])
+    }, [onIframeLoad]),
   )
 
   useEffect(() => {

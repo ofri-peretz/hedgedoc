@@ -1,0 +1,45 @@
+/*
+ * SPDX-FileCopyrightText: 2026 The HedgeDoc developers (see AUTHORS file)
+ *
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+.alias-container {
+  width: 12rem;
+  container-type: inline-size;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: text;
+}
+
+.alias-text {
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .alias-text {
+    width: max-content;
+    white-space: nowrap;
+    animation: scroll-alias 5s linear infinite alternate;
+  }
+
+  .alias-container:hover .alias-text,
+  .alias-container:focus-visible .alias-text {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes scroll-alias {
+  0%,
+  10% {
+    transform: translateX(0);
+  }
+
+  90%,
+  100% {
+    transform: translateX(min(0px, 100cqi - 100%));
+  }
+}

@@ -17,7 +17,7 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:ci": "jest --coverage --runInBand",
-    "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
+    "test:debug": "node --inspect-brk -r tsconfig-paths/register node_modules/.bin/jest --runInBand",
     "test:e2e": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --experimental-vm-modules\" jest --config jest-e2e.json",
     "test:e2e:ci": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --experimental-vm-modules\" jest --config jest-e2e.json --coverage --runInBand",
     "knex": "tsx ../node_modules/.bin/knex --migrations-directory src/database/migrations --knexfile ./knexfile.ts"
@@ -38,7 +38,7 @@
     "@nestjs/config": "3.3.0",
     "@nestjs/core": "11.1.18",
     "@nestjs/event-emitter": "2.1.1",
-    "@nestjs/platform-fastify": "11.2.3",
+    "@nestjs/platform-fastify": "11.2.4",
     "@nestjs/platform-ws": "10.4.22",
     "@nestjs/schedule": "4.1.2",
     "@nestjs/swagger": "8.1.1",
@@ -69,7 +69,7 @@
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
     "uuid": "14.0.2",
-    "ws": "8.21.3",
+    "ws": "8.23.0",
     "yjs": "13.6.32",
     "zod": "4.6.6"
   },
@@ -100,36 +100,5 @@
     "tsconfig-paths": "4.2.0",
     "tsx": "4.23.13",
     "typescript": "5.9.3"
-  },
-  "jest": {
-    "moduleFileExtensions": [
-      "js",
-      "json",
-      "ts"
-    ],
-    "rootDir": "src",
-    "testRegex": ".spec.ts$",
-    "transform": {
-      "^.+\\.(t|j)s$": [
-        "ts-jest",
-        {
-          "tsconfig": "jest.tsconfig.json",
-          "diagnostics": {
-            "ignoreCodes": [
-              151002
-            ]
-          }
-        }
-      ]
-    },
-    "transformIgnorePatterns": [
-      "/node_modules/(?!domhandler|domelementtype)/"
-    ],
-    "coverageDirectory": "../coverage",
-    "testEnvironment": "node",
-    "reporters": [
-      "default",
-      "github-actions"
-    ]
   }
 }

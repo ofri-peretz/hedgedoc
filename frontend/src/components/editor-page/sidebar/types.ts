@@ -3,9 +3,11 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-only
  */
-import type { PropsWithDataCypressId } from '../../../utils/cypress-attribute'
+
 import type { RefObject } from 'react'
 import type { Icon } from 'react-bootstrap-icons'
+
+import type { PropsWithDataCypressId } from '../../../utils/cypress-attribute'
 
 export interface SpecificSidebarEntryProps {
   className?: string
@@ -22,17 +24,16 @@ export interface SidebarEntryProps extends PropsWithDataCypressId {
   disabled?: boolean
 }
 
-export interface SidebarMenuProps {
-  expand?: boolean
-}
-
 export enum DocumentSidebarMenuSelection {
   NONE,
   USERS_ONLINE,
   NOTE_INFO,
+  PERMISSIONS,
+  ALIASES,
   MEDIA_BROWSER,
   IMPORT,
-  EXPORT
+  EXPORT,
+  SHARE_NOTE,
 }
 
 export interface SpecificSidebarMenuProps {
